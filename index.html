@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LGU Panabo City EnvDRRM Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2E7D32;
+    --green-light: #4CAF50;
+    --green-pale: #E8F5E9;
+    --green-mid: #388E3C;
+    --blue: #0D47A1;
+    --blue-light: #1565C0;
+    --blue-pale: #E3F2FD;
+    --blue-mid: #1976D2;
+    --orange: #F57C00;
+    --orange-light: #FF9800;
+    --orange-pale: #FFF3E0;
+    --red: #C62828;
+    --red-light: #EF5350;
+    --bg: #F5F5F5;
+    --bg-card: #FFFFFF;
+    --text: #212121;
+    --text-muted: #757575;
+    --border: #E0E0E0;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+  /* ── TOP BANNER ── */
+  .gov-banner {
+    background: var(--blue);
+    color: rgba(255,255,255,0.9);
+    font-size: 11.5px;
+    padding: 6px 0;
+    letter-spacing: 0.3px;
+  }
+  .gov-banner .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .gov-banner a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  .gov-banner a:hover { color: #fff; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    background: #fff;
+    border-bottom: 3px solid var(--green);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  }
+  .navbar .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 70px;
+  }
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
+  }
+  .logo-emblem {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text .city {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--green);
+    display: block;
+  }
+  .logo-text .portal {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 13px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--green-pale); color: var(--green); }
+  .nav-links a.active { background: var(--green); color: #fff; }
+  .nav-alert-btn {
+    background: var(--orange) !important;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    animation: pulse-orange 2.5s infinite;
+  }
+  @keyframes pulse-orange {
+    0%,100% { box-shadow: 0 0 0 0 rgba(245,124,0,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(245,124,0,0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0D3B1F 0%, #0D47A1 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0 70px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(46,125,50,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(13,71,161,0.4) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero .inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: #A5D6A7; }
+  .hero-desc {
+    color: rgba(255,255,255,0.8);
+    font-size: 15.5px;
+    margin-bottom: 32px;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: #E65100; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,124,0,0.4); }
+  .btn-secondary { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); backdrop-filter: blur(10px); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+  .btn-ghost:hover { background: var(--green); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(46,125,50,0.4); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: var(--blue-light); transform: translateY(-2px); }
+  .btn-sm { padding: 8px 18px; font-size: 13px; }
+
+  /* Hero Stats */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.16); transform: translateY(-3px); }
+  .stat-card .icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .stat-card .number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── ALERT TICKER ── */
+  .alert-ticker {
+    background: var(--orange);
+    padding: 10px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ticker-label {
+    background: rgba(0,0,0,0.2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ticker-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  .ticker-scroll {
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker-text {
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: scroll-ticker 30s linear infinite;
+  }
+  @keyframes scroll-ticker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── SECTION ── */
+  section { padding: 72px 0; }
+  section.alt-bg { background: #fff; }
+  .section-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+  .section-tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .section-desc {
+    color: var(--text-muted);
+    max-width: 560px;
+    font-size: 15px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  /* ── QUICK ACTIONS ── */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .qa-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .qa-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); border-color: transparent; }
+  .qa-card.green:hover { border-color: var(--green); background: var(--green-pale); }
+  .qa-card.blue:hover { border-color: var(--blue); background: var(--blue-pale); }
+  .qa-card.orange:hover { border-color: var(--orange); background: var(--orange-pale); }
+  .qa-card.red:hover { border-color: var(--red); background: #FFEBEE; }
+  .qa-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .qa-icon.green { background: var(--green-pale); }
+  .qa-icon.blue { background: var(--blue-pale); }
+  .qa-icon.orange { background: var(--orange-pale); }
+  .qa-icon.red { background: #FFEBEE; }
+  .qa-title { font-weight: 700; font-size: 14px; }
+  .qa-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── ALERTS DASHBOARD ── */
+  .alerts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .alert-item {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border-left: 4px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: all 0.25s;
+  }
+  .alert-item:hover { transform: translateX(4px); }
+  .alert-item.critical { border-left-color: var(--red); }
+  .alert-item.warning { border-left-color: var(--orange); }
+  .alert-item.info { border-left-color: var(--blue); }
+  .alert-item.success { border-left-color: var(--green); }
+  .alert-icon-wrap {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .alert-item.critical .alert-icon-wrap { background: #FFEBEE; }
+  .alert-item.warning .alert-icon-wrap { background: var(--orange-pale); }
+  .alert-item.info .alert-icon-wrap { background: var(--blue-pale); }
+  .alert-item.success .alert-icon-wrap { background: var(--green-pale); }
+  .alert-content { flex: 1; }
+  .alert-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .alert-body { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .alert-meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .alert-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .badge-critical { background: #FFEBEE; color: var(--red); }
+  .badge-warning { background: var(--orange-pale); color: var(--orange); }
+  .badge-info { background: var(--blue-pale); color: var(--blue); }
+  .badge-success { background: var(--green-pale); color: var(--green); }
+  .alert-time { font-size: 11.5px; color: var(--text-muted); }
+
+  /* ── REPORT FORM ── */
+  .report-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .form-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .form-group { margin-bottom: 22px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+  .form-group label .req { color: var(--red-light); }
+  .form-control {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,50,0.12); }
+  select.form-control { cursor: pointer; }
+  textarea.form-control { resize: vertical; min-height: 110px; }
+  .upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg);
+  }
+  .upload-area:hover { border-color: var(--green); background: var(--green-pale); }
+  .upload-area .upload-icon { font-size: 32px; margin-bottom: 8px; }
+  .upload-area p { font-size: 13px; color: var(--text-muted); }
+  .km-note {
+    background: var(--blue-pale);
+    border: 1px solid #BBDEFB;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--blue);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .km-note .icon { font-size: 18px; flex-shrink: 0; }
+  .form-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .info-box {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .info-box h3 {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .incident-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .incident-chip {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-red { background: #FFEBEE; color: var(--red); }
+  .chip-orange { background: var(--orange-pale); color: var(--orange); }
+  .chip-blue { background: var(--blue-pale); color: var(--blue); }
+  .chip-green { background: var(--green-pale); color: var(--green); }
+
+  /* ── TRACKING ── */
+  .tracking-section { background: linear-gradient(135deg, #1A237E 0%, #0D3B1F 100%); }
+  .tracking-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .tracking-container { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+  .track-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .track-desc { color: rgba(255,255,255,0.75); font-size: 14.5px; margin-bottom: 28px; }
+  .track-input-group { display: flex; gap: 10px; }
+  .track-input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    outline: none;
+    backdrop-filter: blur(10px);
+  }
+  .track-input::placeholder { color: rgba(255,255,255,0.5); }
+  .track-input:focus { border-color: var(--green-light); }
+  .reports-table-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.15);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+  .reports-table { width: 100%; border-collapse: collapse; }
+  .reports-table th {
+    background: rgba(255,255,255,0.1);
+    padding: 13px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.7);
+    text-align: left;
+  }
+  .reports-table td {
+    padding: 13px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .reports-table tr:hover td { background: rgba(255,255,255,0.05); }
+  .status-badge {
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .status-pending { background: rgba(245,124,0,0.2); color: #FFB74D; }
+  .status-ongoing { background: rgba(13,71,161,0.3); color: #64B5F6; }
+  .status-resolved { background: rgba(46,125,50,0.3); color: #81C784; }
+  .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+  .dot-pending { background: #FFB74D; }
+  .dot-ongoing { background: #64B5F6; animation: pulse-dot 1.5s infinite; }
+  .dot-resolved { background: #81C784; }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+
+  /* ── KM HUB ── */
+  .km-cycle {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 52px;
+  }
+  .km-step {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .km-step:hover { box-shadow: var(--shadow-hover); border-color: var(--green); transform: translateY(-4px); }
+  .km-step::after {
+    content: '→';
+    position: absolute;
+    right: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--green);
+    font-weight: 700;
+    z-index: 1;
+  }
+  .km-step:last-child::after { display: none; }
+  .km-step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .km-step .step-icon { font-size: 32px; margin-bottom: 10px; }
+  .km-step h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--green); }
+  .km-step p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .resource-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1.5px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .resource-card:hover { box-shadow: var(--shadow-hover); border-color: var(--blue); transform: translateY(-3px); }
+  .resource-header { display: flex; align-items: center; gap: 12px; }
+  .resource-icon {
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .resource-icon.green { background: var(--green-pale); }
+  .resource-icon.blue { background: var(--blue-pale); }
+  .resource-icon.orange { background: var(--orange-pale); }
+  .resource-title { font-weight: 700; font-size: 14.5px; }
+  .resource-count { font-size: 12px; color: var(--text-muted); }
+  .resource-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .resource-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+  .resource-download {
+    margin-top: auto;
+    font-size: 12.5px;
+    color: var(--blue);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── RISK INFO ── */
+  .risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .risk-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .risk-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+  .risk-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .risk-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .risk-high { background: #FFEBEE; color: var(--red); }
+  .risk-moderate { background: var(--orange-pale); color: var(--orange); }
+  .risk-low { background: var(--green-pale); color: var(--green); }
+  .risk-areas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .area-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .map-placeholder {
+    background: linear-gradient(135deg, #E8F5E9, #E3F2FD);
+    border-radius: 10px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    border: 2px dashed var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 14px;
+  }
+  .map-placeholder .map-icon { font-size: 36px; }
+
+  /* ── CONTACTS ── */
+  .contacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .contact-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1.5px solid var(--border);
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .contact-card:hover { box-shadow: var(--shadow-hover); border-color: var(--green); transform: translateY(-3px); }
+  .contact-avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 14px;
+  }
+  .avatar-green { background: var(--green-pale); }
+  .avatar-blue { background: var(--blue-pale); }
+  .avatar-orange { background: var(--orange-pale); }
+  .contact-name { font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }
+  .contact-role { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .contact-numbers { display: flex; flex-direction: column; gap: 6px; }
+  .contact-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .contact-num.emergency { color: var(--red); font-size: 15px; }
+
+  /* ── ICT FEATURES ── */
+  .ict-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ict-card {
+    background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+    border-radius: var(--radius);
+    padding: 26px;
+    color: #fff;
+    transition: all 0.3s;
+  }
+  .ict-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .ict-card .ict-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+  .ict-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .ict-card p { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0A1628;
+    color: rgba(255,255,255,0.8);
+    padding: 56px 0 24px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo-text .city { font-size: 18px; }
+  .footer-desc { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 14px; line-height: 1.7; max-width: 300px; }
+  .footer-col h4 { color: #fff; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: #A5D6A7; }
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-bottom .gov-link { color: rgba(255,255,255,0.6); text-decoration: none; }
+  .footer-bottom .gov-link:hover { color: #fff; }
+  .emergency-strip {
+    background: var(--red);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: var(--radius);
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .emergency-strip .text { color: #fff; }
+  .emergency-strip .text strong { font-size: 16px; display: block; }
+  .emergency-strip .text span { font-size: 13px; opacity: 0.9; }
+  .emergency-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    border-radius: 8px 8px 0 0;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--green); background: var(--green-pale); }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ── UTILITY ── */
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-12 { gap: 12px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-32 { margin-top: 32px; }
+  .text-muted { color: var(--text-muted); font-size: 13px; }
+  .text-center { text-align: center; }
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  .ict-note {
+    background: linear-gradient(135deg, var(--green-pale), var(--blue-pale));
+    border: 1.5px solid #C8E6C9;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .ict-note .icon { font-size: 24px; flex-shrink: 0; }
+  .ict-note p { font-size: 13.5px; color: var(--text); line-height: 1.7; }
+  .ict-note strong { color: var(--blue); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .quick-actions { grid-template-columns: repeat(2, 1fr); }
+    .km-cycle { grid-template-columns: repeat(2, 1fr); }
+    .km-step::after { display: none; }
+    .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .ict-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .hero .inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 30px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .alerts-grid { grid-template-columns: 1fr; }
+    .report-wrapper { grid-template-columns: 1fr; }
+    .risk-grid { grid-template-columns: 1fr; }
+    .contacts-grid { grid-template-columns: 1fr; }
+    .tracking-container { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .resources-grid { grid-template-columns: 1fr; }
+    .ict-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── PAGE SECTIONS nav logic ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .section-intro-box {
+    background: linear-gradient(to right, var(--green-pale), #fff);
+    border-left: 4px solid var(--green);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--green);
+    transition: width 0.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- GOV BANNER -->
+<div class="gov-banner">
+  <div class="inner">
+    <span>🇵🇭 Official website of the Local Government Unit of Panabo City, Davao del Norte</span>
+    <span>
+      <a href="#">Republic of the Philippines</a> &nbsp;|&nbsp;
+      <a href="#">RA 10121 – DRRM Law</a> &nbsp;|&nbsp;
+      <a href="#">Panabo City Official Website</a>
+    </span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="inner">
+    <a class="logo-group" href="#" onclick="showPage('home')">
+      <div class="logo-emblem">🌿</div>
+      <div class="logo-text">
+        <span class="city">Panabo City</span>
+        <span class="portal">EnvDRRM Portal</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showPage('home');setActive(this)">🏠 Home</a></li>
+      <li><a href="#" onclick="showPage('report');setActive(this)">📋 Report Incident</a></li>
+      <li><a href="#" onclick="showPage('risk');setActive(this)">🗺 Risk Maps</a></li>
+      <li><a href="#" onclick="showPage('tracking');setActive(this)">📊 Track Report</a></li>
+      <li><a href="#" onclick="showPage('km');setActive(this)">📁 KM Hub</a></li>
+      <li><a href="#" onclick="showPage('contacts');setActive(this)">📞 Contacts</a></li>
+      <li><a href="#" class="nav-alert-btn" onclick="showPage('alerts');setActive(this)">🚨 ALERTS</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════ HOME PAGE ════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="inner">
+      <div class="hero-left">
+        <div class="hero-badge">
+          🏛 LGU Panabo City &nbsp;·&nbsp; Davao del Norte &nbsp;·&nbsp; Est. ICT System 2024
+        </div>
+        <h1>Protecting People.<br>Preserving <span>Nature</span>.<br>Powered by ICT.</h1>
+        <p class="hero-desc">
+          The Panabo City Environmental & Disaster Risk Reduction and Management Portal is a digital governance platform enabling citizens, DRRM officers, and LGU staff to collaborate in building a safer, more resilient community.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary" onclick="showPage('report')">🚨 Report Incident</a>
+          <a href="#" class="btn btn-secondary" onclick="showPage('alerts')">📢 View Live Alerts</a>
+          <a href="#" class="btn btn-secondary" onclick="showPage('risk')">🗺 Risk Maps</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="icon">📋</span>
+          <div class="number">1,247</div>
+          <div class="label">Total Reports Filed</div>
+        </div>
+        <div class="stat-card">
+          <span class="icon">✅</span>
+          <div class="number">943</div>
+          <div class="label">Incidents Resolved</div>
+        </div>
+        <div class="stat-card">
+          <span class="icon">⚡</span>
+          <div class="number">2.4hrs</div>
+          <div class="label">Avg. Response Time</div>
+        </div>
+        <div class="stat-card">
+          <span class="icon">👥</span>
+          <div class="number">8,500+</div>
+          <div class="label">Registered Citizens</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERT TICKER -->
+  <div class="alert-ticker">
+    <div class="ticker-inner">
+      <div class="ticker-label"><div class="ticker-dot"></div> LIVE ALERTS</div>
+      <div class="ticker-scroll">
+        <div class="ticker-text">
+          🚨 WEATHER ALERT: Tropical depression expected this weekend – prepare emergency kits &nbsp;&nbsp;•&nbsp;&nbsp;
+          ⚠️ FLOODING ADVISORY: Tagum River water level rising – Barangays Cagangohan & Gredu on alert &nbsp;&nbsp;•&nbsp;&nbsp;
+          🌿 CLEANUP DRIVE: Saturday, 7AM at Sto. Tomas Beach – all volunteers welcome &nbsp;&nbsp;•&nbsp;&nbsp;
+          📋 NEW: Online Incident Reporting now available 24/7 – report flooding, illegal dumping, and more &nbsp;&nbsp;•&nbsp;&nbsp;
+          🏫 EVACUATION DRILL: June 15, 2025 – Brgy. New Pandan Elementary School
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div class="section-tag"><div class="dot"></div> Quick Access</div>
+      <h2 class="section-title">What do you need today?</h2>
+      <p class="section-desc">Access the most important services of the EnvDRRM Portal quickly. Designed for citizens, DRRM officers, and LGU staff.</p>
+      <div class="quick-actions">
+        <a href="#" class="qa-card orange" onclick="showPage('report')">
+          <div class="qa-icon orange">🚨</div>
+          <div class="qa-title">Report an Incident</div>
+          <div class="qa-desc">Submit flood, fire, landslide, waste, or other emergency reports with location and photo</div>
+        </a>
+        <a href="#" class="qa-card blue" onclick="showPage('alerts')">
+          <div class="qa-icon blue">📢</div>
+          <div class="qa-title">View Alerts & Notices</div>
+          <div class="qa-desc">Check live weather advisories, evacuation notices, and LGU announcements</div>
+        </a>
+        <a href="#" class="qa-card green" onclick="showPage('risk')">
+          <div class="qa-icon green">🗺</div>
+          <div class="qa-title">Hazard Risk Maps</div>
+          <div class="qa-desc">View flood-prone areas, landslide zones, and evacuation routes in Panabo City</div>
+        </a>
+        <a href="#" class="qa-card red" onclick="showPage('tracking')">
+          <div class="qa-icon red">📊</div>
+          <div class="qa-title">Track Your Report</div>
+          <div class="qa-desc">Monitor the status of your submitted reports — Pending, Ongoing, or Resolved</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT ALERTS -->
+  <section>
+    <div class="section-inner">
+      <div class="flex justify-between items-center" style="margin-bottom:32px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="section-tag"><div class="dot"></div> Real-Time Feed</div>
+          <h2 class="section-title" style="margin-bottom:0">Recent Alerts & Updates</h2>
+        </div>
+        <a href="#" class="btn btn-ghost btn-sm" onclick="showPage('alerts')">View All Alerts →</a>
+      </div>
+      <div class="alerts-grid">
+        <div class="alert-item critical">
+          <div class="alert-icon-wrap">🌊</div>
+          <div class="alert-content">
+            <div class="alert-title">Flood Advisory – Cagangohan River</div>
+            <div class="alert-body">Water level rising due to continuous rainfall. Residents near the riverbank advised to move to higher ground.</div>
+            <div class="alert-meta">
+              <span class="alert-badge badge-critical">Critical</span>
+              <span class="alert-time">Today, 10:42 AM</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert-item warning">
+          <div class="alert-icon-wrap">🌧</div>
+          <div class="alert-content">
+            <div class="alert-title">PAGASA: Moderate to Heavy Rainfall</div>
+            <div class="alert-body">DOST-PAGASA forecasts moderate to heavy rainfall over Davao del Norte region through the weekend.</div>
+            <div class="alert-meta">
+              <span class="alert-badge badge-warning">Warning</span>
+              <span class="alert-time">Today, 8:00 AM</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert-item info">
+          <div class="alert-icon-wrap">📋</div>
+          <div class="alert-content">
+            <div class="alert-title">Pre-emptive Evacuation – Brgy. Gredu</div>
+            <div class="alert-body">LGU Panabo activates pre-emptive evacuation for low-lying areas in Barangay Gredu. Evacuation center: New Pandan National High School.</div>
+            <div class="alert-meta">
+              <span class="alert-badge badge-info">Evacuation</span>
+              <span class="alert-time">Yesterday, 6:30 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert-item success">
+          <div class="alert-icon-wrap">🌿</div>
+          <div class="alert-content">
+            <div class="alert-title">Community Cleanup Drive – Sto. Tomas</div>
+            <div class="alert-body">CENRO and Barangay Council joint coastal cleanup this Saturday. Meet at Sto. Tomas Beach 7:00 AM. Bring gloves and bags.</div>
+            <div class="alert-meta">
+              <span class="alert-badge badge-success">Campaign</span>
+              <span class="alert-time">Jun 10, 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / CONTEXT -->
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+        <div>
+          <div class="section-tag"><div class="dot"></div> About the Portal</div>
+          <h2 class="section-title">Why Panabo City Needs This System</h2>
+          <p style="color:var(--text-muted);font-size:14.5px;line-height:1.8;margin-bottom:20px;">
+            Panabo City, located in Davao del Norte, faces growing environmental and disaster risks intensified by climate change. The city deals with recurring <strong>flooding</strong> in low-lying barangays, inadequate <strong>waste management</strong> systems, and increasing <strong>climate-related hazards</strong>.
+          </p>
+          <p style="color:var(--text-muted);font-size:14.5px;line-height:1.8;margin-bottom:20px;">
+            This ICT-based portal bridges the gap between citizens and government responders — enabling real-time reporting, transparent monitoring, and data-driven decision-making aligned with <strong>RA 10121 (DRRM Law)</strong>.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:36px;height:36px;background:var(--green-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌊</div>
+              <div><strong>Flood Risk:</strong> <span class="text-muted">Multiple barangays along river channels are annually affected</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:36px;height:36px;background:var(--orange-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🗑</div>
+              <div><strong>Waste Management:</strong> <span class="text-muted">Rapid urbanization straining waste disposal infrastructure</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:36px;height:36px;background:var(--blue-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌡</div>
+              <div><strong>Climate Risks:</strong> <span class="text-muted">Increased typhoon frequency and intensifying dry spells</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="background:var(--green);color:#fff;border-radius:var(--radius);padding:24px;grid-column:span 2;">
+              <div style="font-size:13px;opacity:0.8;margin-bottom:6px;">🎯 Portal Mission</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:18px;line-height:1.4;">"To harness ICT and Knowledge Management in empowering Panabo City toward a safer, more transparent, and environmentally resilient community."</div>
+            </div>
+            <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;">
+              <div style="font-size:28px;margin-bottom:6px;">👨‍💼</div>
+              <div style="font-weight:700;font-size:14px;">LGU Staff</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Manage responses and coordinate agencies efficiently</div>
+            </div>
+            <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;">
+              <div style="font-size:28px;margin-bottom:6px;">🧑‍🚒</div>
+              <div style="font-weight:700;font-size:14px;">DRRM Officers</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Monitor reports and deploy resources in real-time</div>
+            </div>
+            <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;grid-column:span 2;">
+              <div style="font-size:28px;margin-bottom:6px;">👥</div>
+              <div style="font-weight:700;font-size:14px;">Citizens of Panabo City</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Report incidents, receive alerts, and participate in environmental campaigns 24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICT FEATURES -->
+  <section>
+    <div class="section-inner">
+      <div class="section-tag"><div class="dot"></div> ICT in Public Administration</div>
+      <h2 class="section-title">How This Portal Transforms Governance</h2>
+      <p class="section-desc">Leveraging digital technologies to improve public service delivery, transparency, and disaster response across Panabo City.</p>
+      <div class="ict-grid">
+        <div class="ict-card">
+          <span class="ict-icon">⚡</span>
+          <h3>Faster Disaster Response</h3>
+          <p>Digital reporting cuts response time from hours to minutes. Automated routing sends reports directly to the right DRRM unit.</p>
+        </div>
+        <div class="ict-card">
+          <span class="ict-icon">🤝</span>
+          <h3>LGU–Citizen Coordination</h3>
+          <p>Real-time two-way communication enables citizens to report and receive status updates, fostering participatory governance.</p>
+        </div>
+        <div class="ict-card">
+          <span class="ict-icon">🔍</span>
+          <h3>Transparency & Accountability</h3>
+          <p>Public dashboards and report tracking make government action visible. Every incident has a trackable status and response timeline.</p>
+        </div>
+        <div class="ict-card">
+          <span class="ict-icon">📊</span>
+          <h3>Data-Driven Decisions</h3>
+          <p>Aggregated incident data informs risk mapping, resource allocation, and long-term disaster preparedness planning.</p>
+        </div>
+        <div class="ict-card">
+          <span class="ict-icon">📱</span>
+          <h3>24/7 Digital Access</h3>
+          <p>Mobile-responsive portal ensures citizens can report emergencies and access guides at any time, from any device.</p>
+        </div>
+        <div class="ict-card">
+          <span class="ict-icon">🧠</span>
+          <h3>Knowledge Management</h3>
+          <p>Systematic capture, storage, and sharing of DRRM knowledge improves institutional memory and emergency preparedness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home page -->
+
+
+<!-- ════════════════════ REPORT PAGE ════════════════════ -->
+<div id="page-report" class="page">
+  <section style="background:var(--green);padding:48px 0 40px;">
+    <div class="section-inner" style="color:#fff;">
+      <div style="font-size:12px;opacity:0.8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">📋 INCIDENT REPORTING SYSTEM</div>
+      <h1 style="font-family:'DM Serif Display',serif;font-size:34px;margin-bottom:10px;">Report an Environmental or Disaster Incident</h1>
+      <p style="opacity:0.85;font-size:15px;max-width:560px;">Submit your report 24/7. Our DRRM team reviews all reports within 30 minutes during office hours. For life-threatening emergencies, call <strong>911</strong> immediately.</p>
+    </div>
+  </section>
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div class="section-intro-box">
+        🧠 <strong>Knowledge Management Integration:</strong> Each report submitted here contributes to the <em>Knowledge Capture</em> phase of the KM Cycle — turning citizen observations into actionable data for DRRM planning, risk assessment, and policy improvement.
+      </div>
+      <div class="report-wrapper">
+        <div class="form-card">
+          <h2 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:6px;">Incident Report Form</h2>
+          <p class="text-muted" style="margin-bottom:24px;">Fields marked with <span style="color:var(--red-light);">*</span> are required.</p>
+
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="e.g., Juan dela Cruz">
+          </div>
+          <div class="form-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <input type="tel" class="form-control" placeholder="e.g., 09XX-XXX-XXXX">
+          </div>
+          <div class="form-group">
+            <label>Type of Incident <span class="req">*</span></label>
+            <select class="form-control">
+              <option value="">-- Select incident type --</option>
+              <option>🌊 Flooding</option>
+              <option>🔥 Fire</option>
+              <option>⛰ Landslide</option>
+              <option>🌪 Strong Winds / Typhoon Damage</option>
+              <option>🗑 Illegal Dumping / Waste Issue</option>
+              <option>☠ Chemical / Industrial Spill</option>
+              <option>🌊 Coastal / Marine Pollution</option>
+              <option>🪵 Illegal Logging / Tree Cutting</option>
+              <option>🐟 Wildlife / Environmental Violation</option>
+              <option>⚡ Infrastructure Damage</option>
+              <option>❓ Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Barangay / Location <span class="req">*</span></label>
+            <select class="form-control">
+              <option value="">-- Select barangay --</option>
+              <option>Cagangohan</option><option>Gredu</option><option>Sto. Tomas</option>
+              <option>New Pandan</option><option>San Francisco</option><option>Kakar</option>
+              <option>Little Panay</option><option>Sindaton</option><option>Tibungco</option>
+              <option>Tagbo</option><option>Cacao</option><option>Datu Abdul Dadia</option>
+              <option>J.P. Laurel</option><option>Katipunan</option><option>Manay</option>
+              <option>Quezon</option><option>San Pedro</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Specific Address / Landmark</label>
+            <input type="text" class="form-control" placeholder="e.g., Near Panabo Public Market, beside DPWH Office">
+          </div>
+          <div class="form-group">
+            <label>Date & Time of Incident <span class="req">*</span></label>
+            <input type="datetime-local" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Severity Level <span class="req">*</span></label>
+            <select class="form-control">
+              <option value="">-- Select severity --</option>
+              <option>🟡 Minor – No immediate threat to life</option>
+              <option>🟠 Moderate – Requires urgent attention</option>
+              <option>🔴 Severe – Immediate response needed</option>
+              <option>⚫ Critical – Life-threatening emergency</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Incident Description <span class="req">*</span></label>
+            <textarea class="form-control" placeholder="Describe what happened in detail. Include number of affected persons if known, damage observed, and any immediate needs."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Upload Photo / Video Evidence</label>
+            <div class="upload-area">
+              <div class="upload-icon">📷</div>
+              <p><strong>Click to upload or drag files here</strong></p>
+              <p>Supports JPG, PNG, MP4. Max 10MB per file.</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Number of Affected Persons (estimated)</label>
+            <input type="number" class="form-control" placeholder="e.g., 15">
+          </div>
+
+          <button class="btn btn-green" style="width:100%;justify-content:center;padding:14px;" onclick="simulateSubmit(this)">
+            🚀 Submit Incident Report
+          </button>
+
+          <div class="km-note" style="margin-top:18px;">
+            <span class="icon">🧠</span>
+            <div>
+              <strong>Knowledge Capture in Action:</strong> Your report becomes a data point in the city's DRRM Knowledge Base — helping authorities identify patterns, map risk areas, and improve future emergency response strategies.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-info-panel">
+          <div class="info-box">
+            <h3>🔴 Reportable Incident Types</h3>
+            <div class="incident-types">
+              <div class="incident-chip chip-red">🌊 Flooding</div>
+              <div class="incident-chip chip-red">🔥 Fire</div>
+              <div class="incident-chip chip-orange">⛰ Landslide</div>
+              <div class="incident-chip chip-orange">🌪 Typhoon</div>
+              <div class="incident-chip chip-green">🗑 Waste Issue</div>
+              <div class="incident-chip chip-green">🌿 Env. Violation</div>
+              <div class="incident-chip chip-blue">☠ Chemical Spill</div>
+              <div class="incident-chip chip-blue">🐟 Pollution</div>
+            </div>
+          </div>
+          <div class="info-box">
+            <h3>📞 What Happens After You Submit?</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:28px;height:28px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">1</div>
+                <div><strong>Confirmation</strong><br><span class="text-muted">You receive a Tracking ID via SMS or email</span></div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:28px;height:28px;background:var(--orange);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">2</div>
+                <div><strong>Review</strong><br><span class="text-muted">DRRM team assesses the report within 30 minutes</span></div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:28px;height:28px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">3</div>
+                <div><strong>Dispatch</strong><br><span class="text-muted">Relevant agency is notified and deployed</span></div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:28px;height:28px;background:var(--green-mid);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">4</div>
+                <div><strong>Resolution</strong><br><span class="text-muted">Report closed with remarks. You are notified of status updates.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="info-box" style="background:linear-gradient(135deg,#FFEBEE,#FFF3E0);border-color:#FFCDD2;">
+            <h3 style="color:var(--red);">☎ Emergency Hotlines</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+              <div><strong>Panabo CDRRMO:</strong> <span style="font-family:'JetBrains Mono',monospace;color:var(--red);font-weight:700;">(084) 628-0012</span></div>
+              <div><strong>Panabo BFP:</strong> <span style="font-family:'JetBrains Mono',monospace;color:var(--red);font-weight:700;">(084) 628-0023</span></div>
+              <div><strong>Panabo PNP:</strong> <span style="font-family:'JetBrains Mono',monospace;color:var(--red);font-weight:700;">(084) 628-0067</span></div>
+              <div><strong>National Emergency:</strong> <span style="font-family:'JetBrains Mono',monospace;color:var(--red);font-weight:800;font-size:18px;">911</span></div>
+            </div>
+          </div>
+          <div class="info-box">
+            <h3>🔒 Data Privacy Notice</h3>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Your personal information is protected under the <strong>Data Privacy Act of 2012 (RA 10173)</strong>. Information is used solely for DRRM response coordination and will not be shared with third parties without your consent.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════════ RISK MAPS PAGE ════════════════════ -->
+<div id="page-risk" class="page">
+  <section style="background:linear-gradient(135deg,#1B5E20,#0D47A1);padding:48px 0 40px;">
+    <div class="section-inner" style="color:#fff;">
+      <div style="font-size:12px;opacity:0.8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">🗺 RISK INFORMATION & AWARENESS</div>
+      <h1 style="font-family:'DM Serif Display',serif;font-size:34px;margin-bottom:10px;">Hazard Maps & Preparedness Guides</h1>
+      <p style="opacity:0.85;font-size:15px;max-width:560px;">Know your risk. Understand the hazards in your barangay. Access evacuation routes and safety protocols to protect your family.</p>
+    </div>
+  </section>
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div class="tab-bar">
+        <button class="tab-btn active">🌊 Flood Hazard Map</button>
+        <button class="tab-btn">⛰ Landslide Map</button>
+        <button class="tab-btn">🚪 Evacuation Routes</button>
+        <button class="tab-btn">📋 Preparedness Guide</button>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <h3>🌊 Flood-Prone Barangays <span class="risk-level risk-high">● High Risk</span></h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Based on NAMRIA and MGB data, the following barangays face high flooding risk during moderate to heavy rainfall events:</p>
+          <div class="risk-areas">
+            <span class="area-chip" style="background:#FFEBEE;">Cagangohan</span>
+            <span class="area-chip" style="background:#FFEBEE;">Gredu</span>
+            <span class="area-chip" style="background:#FFF3E0;">Tagbo</span>
+            <span class="area-chip" style="background:#FFF3E0;">New Pandan (East)</span>
+            <span class="area-chip" style="background:#FFF3E0;">Sindaton</span>
+            <span class="area-chip" style="background:#E8F5E9;">Sto. Tomas (Coastal)</span>
+            <span class="area-chip" style="background:#E8F5E9;">Tibungco</span>
+          </div>
+          <div style="margin-top:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>High Risk Zones</span><span style="color:var(--red);font-weight:700;">3 Barangays</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--red);"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin:8px 0 4px;"><span>Moderate Risk Zones</span><span style="color:var(--orange);font-weight:700;">5 Barangays</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%;background:var(--orange);"></div></div>
+          </div>
+          <div class="map-placeholder">
+            <span class="map-icon">🗺</span>
+            <span>Interactive Flood Hazard Map</span>
+            <span style="font-size:11px;">(Integrated with Google Maps API in production)</span>
+          </div>
+        </div>
+        <div class="risk-card">
+          <h3>⛰ Landslide-Prone Areas <span class="risk-level risk-moderate">● Moderate</span></h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Elevated barangays with steep slopes are susceptible to landslides, particularly during prolonged rainfall or earthquakes:</p>
+          <div class="risk-areas">
+            <span class="area-chip" style="background:#FFF3E0;">San Pedro (Highland)</span>
+            <span class="area-chip" style="background:#FFF3E0;">Cacao (Upland)</span>
+            <span class="area-chip" style="background:#E8F5E9;">Kakar (Hillside)</span>
+            <span class="area-chip" style="background:#E8F5E9;">Quezon (Upper)</span>
+          </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="background:var(--orange-pale);border-radius:8px;padding:12px 14px;font-size:13px;">
+              <strong>⚠ Warning Signs:</strong> Cracks on soil/walls, tilting trees, sudden water seepage, unusual ground sounds
+            </div>
+            <div style="background:var(--green-pale);border-radius:8px;padding:12px 14px;font-size:13px;">
+              <strong>✅ Mitigation:</strong> Slope stabilization, reforestation programs, retaining wall construction underway
+            </div>
+          </div>
+          <div class="map-placeholder" style="background:linear-gradient(135deg,#FFF3E0,#E8F5E9);">
+            <span class="map-icon">⛰</span>
+            <span>Interactive Landslide Risk Map</span>
+            <span style="font-size:11px;">(Linked to MGB GIS Database)</span>
+          </div>
+        </div>
+        <div class="risk-card">
+          <h3>🚪 Evacuation Centers</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:14px;">
+              <div style="font-weight:700;font-size:14px;">📍 New Pandan National High School</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Brgy. New Pandan · Capacity: 500 persons · Flood ✓ · Typhoon ✓</div>
+              <div style="margin-top:8px;display:flex;gap:8px;">
+                <span style="background:var(--green-pale);color:var(--green);font-size:11px;padding:3px 10px;border-radius:100px;font-weight:700;">✅ Operational</span>
+                <span style="background:var(--blue-pale);color:var(--blue);font-size:11px;padding:3px 10px;border-radius:100px;font-weight:700;">0 / 500 occupants</span>
+              </div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:14px;">
+              <div style="font-weight:700;font-size:14px;">📍 Panabo City Covered Court</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">City Proper · Capacity: 800 persons · Multi-hazard ✓</div>
+              <div style="margin-top:8px;display:flex;gap:8px;">
+                <span style="background:var(--green-pale);color:var(--green);font-size:11px;padding:3px 10px;border-radius:100px;font-weight:700;">✅ Operational</span>
+                <span style="background:var(--blue-pale);color:var(--blue);font-size:11px;padding:3px 10px;border-radius:100px;font-weight:700;">0 / 800 occupants</span>
+              </div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:14px;">
+              <div style="font-weight:700;font-size:14px;">📍 Sto. Tomas Barangay Hall</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Brgy. Sto. Tomas · Capacity: 200 persons · Flood ✓</div>
+              <div style="margin-top:8px;display:flex;gap:8px;">
+                <span style="background:var(--green-pale);color:var(--green);font-size:11px;padding:3px 10px;border-radius:100px;font-weight:700;">✅ Operational</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <h3>📋 Emergency Preparedness 72-Hour Kit</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Prepare a Go Bag with at least 72 hours of essential supplies:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">💧 3L of clean water per person</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">🍚 Ready-to-eat food (3 days)</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">💊 First aid kit & medications</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">📄 Important documents (copy)</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">🔦 Flashlight & batteries</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">📱 Charged phone + power bank</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">🧣 Extra clothing & rain gear</div>
+            <div style="background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">💰 Emergency cash</div>
+          </div>
+          <div style="margin-top:14px;background:var(--blue-pale);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--blue);">
+            📥 <strong>Download full Preparedness Guide (PDF)</strong> → available in the KM Hub
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════════ ALERTS PAGE ════════════════════ -->
+<div id="page-alerts" class="page">
+  <section style="background:linear-gradient(135deg,#BF360C,#E65100);padding:48px 0 40px;">
+    <div class="section-inner" style="color:#fff;">
+      <div style="font-size:12px;opacity:0.8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">📢 LIVE ALERTS & ANNOUNCEMENTS</div>
+      <h1 style="font-family:'DM Serif Display',serif;font-size:34px;margin-bottom:10px;">Active Alerts & Advisories</h1>
+      <p style="opacity:0.85;font-size:15px;">Real-time updates from Panabo CDRRMO, PAGASA, CENRO, and partner agencies. Last updated: <strong id="liveTime"></strong></p>
+    </div>
+  </section>
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px;">
+        <div style="background:var(--red);color:#fff;border-radius:var(--radius);padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:800;font-family:'DM Serif Display',serif;">1</div>
+          <div style="font-size:12px;opacity:0.9;margin-top:4px;font-weight:600;">CRITICAL ALERTS</div>
+        </div>
+        <div style="background:var(--orange);color:#fff;border-radius:var(--radius);padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:800;font-family:'DM Serif Display',serif;">2</div>
+          <div style="font-size:12px;opacity:0.9;margin-top:4px;font-weight:600;">WARNINGS</div>
+        </div>
+        <div style="background:var(--blue);color:#fff;border-radius:var(--radius);padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:800;font-family:'DM Serif Display',serif;">3</div>
+          <div style="font-size:12px;opacity:0.9;margin-top:4px;font-weight:600;">ADVISORIES</div>
+        </div>
+        <div style="background:var(--green);color:#fff;border-radius:var(--radius);padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:800;font-family:'DM Serif Display',serif;">2</div>
+          <div style="font-size:12px;opacity:0.9;margin-top:4px;font-weight:600;">CAMPAIGNS</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="alert-item critical" style="padding:22px 24px;">
+          <div class="alert-icon-wrap" style="width:52px;height:52px;">🌊</div>
+          <div class="alert-content">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div class="alert-title" style="font-size:16px;">Flood Advisory – Cagangohan River, Brgy. Cagangohan & Gredu</div>
+              <span class="alert-badge badge-critical" style="font-size:12px;padding:4px 12px;">🔴 CRITICAL</span>
+            </div>
+            <div class="alert-body" style="font-size:14px;margin-top:6px;">The Cagangohan River has reached ALERT LEVEL 2. Continuous rainfall for the past 6 hours has raised water levels significantly. Residents within 50 meters of the riverbank are strongly advised to evacuate to designated evacuation centers immediately. CDRRMO rapid response teams are currently on standby.</div>
+            <div class="alert-meta" style="margin-top:12px;">
+              <span style="font-size:12px;color:var(--text-muted);">📍 Brgy. Cagangohan, Brgy. Gredu</span>
+              <span class="alert-time">Today, 10:42 AM · Source: Panabo CDRRMO</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert-item warning" style="padding:22px 24px;">
+          <div class="alert-icon-wrap" style="width:52px;height:52px;">🌧</div>
+          <div class="alert-content">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div class="alert-title" style="font-size:16px;">Weather Advisory: Tropical Depression "Ester" – PAGASA</div>
+              <span class="alert-badge badge-warning" style="font-size:12px;padding:4px 12px;">⚠ WARNING</span>
+            </div>
+            <div class="alert-body" style="font-size:14px;margin-top:6px;">PAGASA forecasts Tropical Depression Ester to bring moderate to heavy rainfall over Davao del Norte and surrounding provinces from June 14–17, 2025. Residents are advised to secure loose objects, clean drainage canals, and prepare emergency kits.</div>
+            <div class="alert-meta" style="margin-top:12px;">
+              <span style="font-size:12px;color:var(--text-muted);">📍 Davao del Norte Region</span>
+              <span class="alert-time">Today, 8:00 AM · Source: PAGASA</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert-item info" style="padding:22px 24px;">
+          <div class="alert-icon-wrap" style="width:52px;height:52px;">🚗</div>
+          <div class="alert-content">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div class="alert-title" style="font-size:16px;">Pre-Emptive Evacuation – Brgy. Gredu (Low-Lying Areas)</div>
+              <span class="alert-badge badge-info" style="font-size:12px;padding:4px 12px;">🔵 EVACUATION</span>
+            </div>
+            <div class="alert-body" style="font-size:14px;margin-top:6px;">LGU Panabo City has activated pre-emptive evacuation for low-lying households in Barangay Gredu. Evacuation center: New Pandan National High School (capacity 500). Barangay disaster teams are assisting affected residents. Buses are available at the barangay hall from 4:00 PM today.</div>
+            <div class="alert-meta" style="margin-top:12px;">
+              <span style="font-size:12px;color:var(--text-muted);">📍 Brgy. Gredu</span>
+              <span class="alert-time">Yesterday, 6:30 PM · Source: LGU Panabo City</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert-item success" style="padding:22px 24px;">
+          <div class="alert-icon-wrap" style="width:52px;height:52px;">🌿</div>
+          <div class="alert-content">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div class="alert-title" style="font-size:16px;">Coastal Cleanup Drive – Sto. Tomas Beach</div>
+              <span class="alert-badge badge-success" style="font-size:12px;padding:4px 12px;">🌿 CAMPAIGN</span>
+            </div>
+            <div class="alert-body" style="font-size:14px;margin-top:6px;">CENRO Panabo and Barangay Sto. Tomas are co-organizing a coastal cleanup this Saturday, June 15, 2025. Start time: 7:00 AM. All volunteers are welcome! Free breakfast and certificates for participants. Bring gloves and reusable bags.</div>
+            <div class="alert-meta" style="margin-top:12px;">
+              <span style="font-size:12px;color:var(--text-muted);">📍 Sto. Tomas Beach, Brgy. Sto. Tomas</span>
+              <span class="alert-time">Jun 10, 2025 · Source: CENRO Panabo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════════ TRACKING PAGE ════════════════════ -->
+<div id="page-tracking" class="page">
+  <div class="tracking-section" style="padding:72px 0;">
+    <div class="tracking-inner">
+      <div class="tracking-container">
+        <div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">📊 REPORT TRACKER</div>
+          <div class="track-title">Track Your<br>Incident Report</div>
+          <p class="track-desc">Enter your 8-digit Tracking ID to check the current status of your submitted report. Status updates are provided in real-time by our DRRM response team.</p>
+          <div class="track-input-group">
+            <input class="track-input" type="text" placeholder="e.g. PC-2025-0047" id="trackId">
+            <button class="btn btn-primary" onclick="simulateTrack()">🔍 Track</button>
+          </div>
+          <div id="trackResult" style="margin-top:20px;display:none;">
+            <div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius);padding:20px;backdrop-filter:blur(10px);">
+              <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:12px;">REPORT DETAILS</div>
+              <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:8px;">🌊 Flooding – Brgy. Cagangohan</div>
+              <div style="color:rgba(255,255,255,0.75);font-size:13px;margin-bottom:16px;">Filed: June 12, 2025, 9:15 AM · Reported by: Juan dela Cruz</div>
+              <span class="status-badge status-ongoing">
+                <span class="status-dot dot-ongoing"></span>ONGOING RESPONSE
+              </span>
+              <div style="margin-top:14px;color:rgba(255,255,255,0.75);font-size:13px;line-height:1.6;">
+                <strong style="color:#fff;">Latest Update:</strong> CDRRMO Rapid Response Team dispatched at 9:45 AM. Flood control team currently assessing water levels. Estimated resolution: 4–6 hours.
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:28px;">
+            <div class="ict-note" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);">
+              <span class="icon">🔍</span>
+              <p style="color:rgba(255,255,255,0.8);">
+                <strong style="color:#A5D6A7;">Promotes Transparency & Accountability:</strong> Every citizen can track how their report is being handled — creating an accountable, citizen-centric public service environment.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+            <div style="color:#fff;font-weight:700;font-size:16px;">📋 Public Incident Dashboard</div>
+            <div style="display:flex;gap:8px;">
+              <span class="status-badge status-pending">● 4 Pending</span>
+              <span class="status-badge status-ongoing">● 3 Ongoing</span>
+              <span class="status-badge status-resolved">● 10 Resolved</span>
+            </div>
+          </div>
+          <div class="reports-table-wrap">
+            <table class="reports-table">
+              <thead>
+                <tr>
+                  <th>Tracking ID</th>
+                  <th>Incident Type</th>
+                  <th>Barangay</th>
+                  <th>Date Filed</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0056</span></td>
+                  <td>🌊 Flooding</td>
+                  <td>Cagangohan</td>
+                  <td>Jun 13, 9:15 AM</td>
+                  <td><span class="status-badge status-ongoing"><span class="status-dot dot-ongoing"></span>Ongoing</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0055</span></td>
+                  <td>🗑 Illegal Dumping</td>
+                  <td>New Pandan</td>
+                  <td>Jun 12, 3:40 PM</td>
+                  <td><span class="status-badge status-pending"><span class="status-dot dot-pending"></span>Pending</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0054</span></td>
+                  <td>🔥 Fire Incident</td>
+                  <td>Sto. Tomas</td>
+                  <td>Jun 12, 11:20 AM</td>
+                  <td><span class="status-badge status-resolved"><span class="status-dot dot-resolved"></span>Resolved</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0053</span></td>
+                  <td>🌿 Env. Violation</td>
+                  <td>San Pedro</td>
+                  <td>Jun 11, 8:00 AM</td>
+                  <td><span class="status-badge status-resolved"><span class="status-dot dot-resolved"></span>Resolved</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0052</span></td>
+                  <td>⛰ Landslide</td>
+                  <td>Cacao</td>
+                  <td>Jun 10, 6:30 PM</td>
+                  <td><span class="status-badge status-ongoing"><span class="status-dot dot-ongoing"></span>Ongoing</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0051</span></td>
+                  <td>💧 Water Contamination</td>
+                  <td>Quezon</td>
+                  <td>Jun 10, 2:00 PM</td>
+                  <td><span class="status-badge status-pending"><span class="status-dot dot-pending"></span>Pending</span></td>
+                </tr>
+                <tr>
+                  <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">PC-2025-0050</span></td>
+                  <td>🗑 Waste Issue</td>
+                  <td>Gredu</td>
+                  <td>Jun 9, 10:15 AM</td>
+                  <td><span class="status-badge status-resolved"><span class="status-dot dot-resolved"></span>Resolved</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:12px;text-align:right;">
+            Showing 7 of 1,247 total reports · Data refreshes every 5 minutes
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════ KM HUB PAGE ════════════════════ -->
+<div id="page-km" class="page">
+  <section style="background:linear-gradient(135deg,#1A237E,#2E7D32);padding:48px 0 40px;">
+    <div class="section-inner" style="color:#fff;">
+      <div style="font-size:12px;opacity:0.8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">📁 KNOWLEDGE MANAGEMENT HUB</div>
+      <h1 style="font-family:'DM Serif Display',serif;font-size:34px;margin-bottom:10px;">DRRM & Environmental Knowledge Repository</h1>
+      <p style="opacity:0.85;font-size:15px;max-width:580px;">Centralized access to DRRM plans, environmental policies, standard operating procedures, and citizen education materials — supporting knowledge-driven governance in Panabo City.</p>
+    </div>
+  </section>
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div class="section-tag"><div class="dot"></div> Knowledge Management Cycle</div>
+      <h2 class="section-title">How This Portal Implements the KM Cycle</h2>
+      <p class="section-desc">The EnvDRRM Portal embeds all four phases of the Knowledge Management Cycle into its operational design.</p>
+      <div class="km-cycle">
+        <div class="km-step">
+          <div class="km-step-num">01</div>
+          <div class="step-icon">📋</div>
+          <h4>CAPTURE</h4>
+          <p>Citizens submit incident reports, photos, and field observations through the digital reporting system — turning real-world events into structured data.</p>
+        </div>
+        <div class="km-step">
+          <div class="km-step-num">02</div>
+          <div class="step-icon">🗄</div>
+          <h4>STORAGE</h4>
+          <p>Reports, documents, hazard maps, and policies are stored in a centralized digital repository — accessible, searchable, and organized by category.</p>
+        </div>
+        <div class="km-step">
+          <div class="km-step-num">03</div>
+          <div class="step-icon">📡</div>
+          <h4>SHARING</h4>
+          <p>Alerts, preparedness guides, and IEC materials are distributed to citizens via the portal, SMS, and social media — making knowledge accessible to all.</p>
+        </div>
+        <div class="km-step">
+          <div class="km-step-num">04</div>
+          <div class="step-icon">🎯</div>
+          <h4>APPLICATION</h4>
+          <p>Aggregated data informs DRRM decisions, resource allocation, risk mapping, and policy updates — closing the loop with improved governance outcomes.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-tag"><div class="dot"></div> Document Repository</div>
+      <h2 class="section-title" style="margin-bottom:12px;">Downloadable Resources & Documents</h2>
+      <p class="section-desc">All documents are verified and published by authorized LGU offices. Last updated quarterly.</p>
+
+      <div class="resources-grid">
+        <a class="resource-card" href="#">
+          <div class="resource-header">
+            <div class="resource-icon green">📋</div>
+            <div>
+              <div class="resource-title">CDRRMP 2024–2028</div>
+              <div class="resource-count">1 document · PDF · 4.2MB</div>
+            </div>
+          </div>
+          <p class="resource-desc">Panabo City Comprehensive Disaster Risk Reduction and Management Plan aligned with RA 10121, covering prevention, mitigation, preparedness, and response.</p>
+          <div class="resource-tags">
+            <span class="tag">DRRM</span><span class="tag">Official Plan</span><span class="tag">RA 10121</span>
+          </div>
+          <div class="resource-download">📥 Download PDF</div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-header">
+            <div class="resource-icon blue">🌿</div>
+            <div>
+              <div class="resource-title">Environmental Policies & Ordinances</div>
+              <div class="resource-count">8 documents · PDF</div>
+            </div>
+          </div>
+          <p class="resource-desc">City ordinances on solid waste management, coastal resource management, anti-illegal logging, and environmental protection under RA 9003 and RA 8550.</p>
+          <div class="resource-tags">
+            <span class="tag">Environment</span><span class="tag">Ordinance</span><span class="tag">RA 9003</span>
+          </div>
+          <div class="resource-download">📥 Download ZIP</div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-header">
+            <div class="resource-icon orange">⚡</div>
+            <div>
+              <div class="resource-title">Standard Operating Procedures</div>
+              <div class="resource-count">12 SOPs · PDF / DOCX</div>
+            </div>
+          </div>
+          <p class="resource-desc">Step-by-step SOPs for flood response, fire evacuation, landslide protocols, chemical spill management, and inter-agency coordination procedures.</p>
+          <div class="resource-tags">
+            <span class="tag">SOP</span><span class="tag">Response</span><span class="tag">Protocols</span>
+          </div>
+          <div class="resource-download">📥 Download Files</div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-header">
+            <div class="resource-icon green">👥</div>
+            <div>
+              <div class="resource-title">Citizen IEC Materials</div>
+              <div class="resource-count">20+ materials · PDF / PNG</div>
+            </div>
+          </div>
+          <p class="resource-desc">Information, Education, and Communication materials in Filipino and Cebuano — flood safety, waste segregation guides, disaster preparedness leaflets.</p>
+          <div class="resource-tags">
+            <span class="tag">IEC</span><span class="tag">Filipino</span><span class="tag">Cebuano</span>
+          </div>
+          <div class="resource-download">📥 Download Materials</div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-header">
+            <div class="resource-icon blue">🗺</div>
+            <div>
+              <div class="resource-title">Hazard & Risk Maps</div>
+              <div class="resource-count">6 maps · PDF / Shapefile</div>
+            </div>
+          </div>
+          <p class="resource-desc">Official GIS-based flood, landslide, and multi-hazard maps from NAMRIA and MGB showing risk zones across all barangays of Panabo City.</p>
+          <div class="resource-tags">
+            <span class="tag">GIS</span><span class="tag">NAMRIA</span><span class="tag">MGB</span>
+          </div>
+          <div class="resource-download">📥 Download Maps</div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-header">
+            <div class="resource-icon orange">📊</div>
+            <div>
+              <div class="resource-title">Annual DRRM Reports</div>
+              <div class="resource-count">5 years of data · PDF</div>
+            </div>
+          </div>
+          <p class="resource-desc">Annual situational reports on disaster incidents, response activities, and environmental compliance from 2020–2024. Key data for research and policy review.</p>
+          <div class="resource-tags">
+            <span class="tag">Annual Report</span><span class="tag">Data</span><span class="tag">Research</span>
+          </div>
+          <div class="resource-download">📥 Download Reports</div>
+        </a>
+      </div>
+
+      <div class="ict-note" style="margin-top:36px;">
+        <span class="icon">🏛</span>
+        <p>
+          <strong>Governance Alignment:</strong> This Knowledge Hub directly supports the implementation of
+          <strong>RA 10121 (DRRM Law)</strong>, <strong>RA 9003 (Solid Waste Management Act)</strong>, and
+          <strong>Republic Act 10175</strong>, ensuring Panabo City's digital systems are anchored in law and policy.
+          The portal's KM approach promotes <strong>institutional memory, policy continuity,</strong> and
+          <strong>evidence-based public service delivery</strong> — core principles of modern, accountable local governance.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════════ CONTACTS PAGE ════════════════════ -->
+<div id="page-contacts" class="page">
+  <section style="background:linear-gradient(135deg,#0D47A1,#1B5E20);padding:48px 0 40px;">
+    <div class="section-inner" style="color:#fff;">
+      <div style="font-size:12px;opacity:0.8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">📞 CONTACTS & DIRECTORY</div>
+      <h1 style="font-family:'DM Serif Display',serif;font-size:34px;margin-bottom:10px;">LGU Panabo City — Emergency Directory</h1>
+      <p style="opacity:0.85;font-size:15px;">For life-threatening emergencies, call <strong style="font-size:20px;">911</strong>. For non-emergency concerns, contact the relevant office below.</p>
+    </div>
+  </section>
+  <section class="alt-bg">
+    <div class="section-inner">
+      <div class="emergency-strip">
+        <div class="text">
+          <strong>☎ National Emergency Hotline</strong>
+          <span>Available 24 hours, 7 days a week. For all life-threatening emergencies.</span>
+        </div>
+        <div class="emergency-num">9 1 1</div>
+        <a href="tel:911" class="btn btn-primary">Call Now</a>
+      </div>
+
+      <div class="section-tag"><div class="dot"></div> Key Offices</div>
+      <h2 class="section-title" style="margin-bottom:28px;">DRRM & Environment Offices</h2>
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <div class="contact-avatar avatar-orange">🚨</div>
+          <div class="contact-name">City DRRM Office (CDRRMO)</div>
+          <div class="contact-role">Disaster Risk Reduction & Management</div>
+          <div class="contact-numbers">
+            <div class="contact-num emergency">☎ (084) 628-0012</div>
+            <div class="contact-num">📱 09XX-628-1234</div>
+            <div class="contact-num">📧 cdrrmo@panabocity.gov.ph</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar avatar-green">🌿</div>
+          <div class="contact-name">CENRO Panabo</div>
+          <div class="contact-role">City Environment & Natural Resources Office</div>
+          <div class="contact-numbers">
+            <div class="contact-num">☎ (084) 628-0089</div>
+            <div class="contact-num">📱 09XX-628-5678</div>
+            <div class="contact-num">📧 cenro@panabocity.gov.ph</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar avatar-orange">🔥</div>
+          <div class="contact-name">Bureau of Fire Protection</div>
+          <div class="contact-role">Panabo City Fire Station</div>
+          <div class="contact-numbers">
+            <div class="contact-num emergency">☎ (084) 628-0023</div>
+            <div class="contact-num">📱 09XX-628-2222</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar avatar-blue">🚔</div>
+          <div class="contact-name">Panabo City PNP</div>
+          <div class="contact-role">Philippine National Police – Panabo</div>
+          <div class="contact-numbers">
+            <div class="contact-num emergency">☎ (084) 628-0067</div>
+            <div class="contact-num">📱 09XX-628-0000</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar avatar-green">🏥</div>
+          <div class="contact-name">Panabo City Health Office</div>
+          <div class="contact-role">Public Health Services & Medical Response</div>
+          <div class="contact-numbers">
+            <div class="contact-num">☎ (084) 628-0044</div>
+            <div class="contact-num">📱 09XX-628-4400</div>
+            <div class="contact-num">📧 cho@panabocity.gov.ph</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar avatar-blue">🏛</div>
+          <div class="contact-name">Office of the Mayor</div>
+          <div class="contact-role">LGU Panabo City – Executive Office</div>
+          <div class="contact-numbers">
+            <div class="contact-num">☎ (084) 628-0001</div>
+            <div class="contact-num">📧 mayor@panabocity.gov.ph</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-group" style="margin-bottom:0;">
+          <div class="logo-emblem">🌿</div>
+          <div class="logo-text">
+            <span class="city" style="color:#A5D6A7;">Panabo City</span>
+            <span class="portal" style="color:rgba(255,255,255,0.5);">EnvDRRM Portal</span>
+          </div>
+        </div>
+        <p class="footer-desc">An ICT-based digital governance platform for Environmental Management and Disaster Risk Reduction in Panabo City, Davao del Norte.</p>
+        <div style="margin-top:16px;font-size:12.5px;color:rgba(255,255,255,0.5);">
+          Powered by: CDRRMO · CENRO · City ICT Office<br>Aligned with RA 10121 & National DRRM Framework
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('report')">📋 Report an Incident</a></li>
+          <li><a href="#" onclick="showPage('alerts')">📢 View Alerts</a></li>
+          <li><a href="#" onclick="showPage('risk')">🗺 Hazard Maps</a></li>
+          <li><a href="#" onclick="showPage('tracking')">📊 Track Report</a></li>
+          <li><a href="#" onclick="showPage('km')">📁 KM Hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#">CDRRMP 2024–2028</a></li>
+          <li><a href="#">City Environmental Code</a></li>
+          <li><a href="#">DRRM SOPs</a></li>
+          <li><a href="#">Hazard Assessment</a></li>
+          <li><a href="#">IEC Materials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Government Links</h4>
+        <ul class="footer-links">
+          <li><a href="#">Official Panabo City Website</a></li>
+          <li><a href="#">NDRRMC Philippines</a></li>
+          <li><a href="#">PAGASA</a></li>
+          <li><a href="#">DENR</a></li>
+          <li><a href="#">DILG</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 LGU Panabo City EnvDRRM Portal. All rights reserved. · <a href="#" class="gov-link">Privacy Policy</a> · <a href="#" class="gov-link">Accessibility</a></div>
+      <div>Built with ICT & Knowledge Management · <a href="#" class="gov-link">Feedback</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + pageId);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function simulateSubmit(btn) {
+    btn.textContent = '⏳ Submitting...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✅ Report Submitted! Tracking ID: PC-2025-0057';
+      btn.style.background = 'var(--green)';
+      btn.style.cursor = 'default';
+    }, 1800);
+  }
+
+  function simulateTrack() {
+    const id = document.getElementById('trackId').value.trim();
+    const result = document.getElementById('trackResult');
+    if (id.length >= 3) {
+      result.style.display = 'block';
+    } else {
+      alert('Please enter a valid Tracking ID (e.g. PC-2025-0047)');
+    }
+  }
+
+  // Live time
+  function updateTime() {
+    const el = document.getElementById('liveTime');
+    if (el) el.textContent = new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
